@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-werbebriefe24.werbebriefe24Trigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://app.werbebriefe24.de/docs/api"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://app.werbebriefe24.de/docs/api"
+			}
+		]
+	}
+}

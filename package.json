@@ -1,0 +1,68 @@
+{
+	"name": "n8n-nodes-werbebriefe24",
+	"version": "0.1.0",
+	"description": "n8n community node for Werbebriefe24: print and mail letters in Germany from a PDF file or a template",
+	"license": "MIT",
+	"homepage": "https://github.com/Mailmanufaktur-GmbH/n8n-nodes-werbebriefe24#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"werbebriefe24",
+		"letter",
+		"letters",
+		"mail",
+		"postal-mail",
+		"print-and-mail",
+		"direct-mail",
+		"germany"
+	],
+	"author": {
+		"name": "Werbebriefe24",
+		"email": "hallo@werbebriefe24.de"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Mailmanufaktur-GmbH/n8n-nodes-werbebriefe24.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Mailmanufaktur-GmbH/n8n-nodes-werbebriefe24/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "vitest run --coverage",
+		"typecheck": "tsc -p tsconfig.test.json",
+		"test:watch": "vitest",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/Werbebriefe24Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Werbebriefe24/Werbebriefe24.node.js",
+			"dist/nodes/Werbebriefe24/Werbebriefe24Trigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.5.5",
+		"@vitest/coverage-v8": "^3.2.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3",
+		"vitest": "^3.2.4"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

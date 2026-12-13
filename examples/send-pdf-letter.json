@@ -1,0 +1,58 @@
+{
+	"name": "Werbebriefe24: Send a PDF as a letter",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "7f0c1d5e-1a2b-4c3d-8e4f-000000000001",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"url": "https://example.com/invoice-123456.pdf",
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "file",
+							"outputPropertyName": "data"
+						}
+					}
+				}
+			},
+			"id": "7f0c1d5e-1a2b-4c3d-8e4f-000000000002",
+			"name": "Download PDF",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.2,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "letter",
+				"operation": "sendPdf",
+				"binaryPropertyName": "data",
+				"color": "1",
+				"printMode": "simplex",
+				"options": {
+					"fileName": "invoice-123456.pdf",
+					"costCenter": "Project A"
+				}
+			},
+			"id": "7f0c1d5e-1a2b-4c3d-8e4f-000000000003",
+			"name": "Send PDF as letter",
+			"type": "n8n-nodes-werbebriefe24.werbebriefe24",
+			"typeVersion": 1,
+			"position": [440, 0]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [[{ "node": "Download PDF", "type": "main", "index": 0 }]]
+		},
+		"Download PDF": {
+			"main": [[{ "node": "Send PDF as letter", "type": "main", "index": 0 }]]
+		}
+	},
+	"settings": {}
+}
